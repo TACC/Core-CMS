@@ -138,6 +138,7 @@ See `README.md` for full setup instructions.
   - In "Testing" section:
     - One action per numbered step.
     - Prefer a step that compares directly against a running reference (e.g. production).
+  - In "Notes" section, append an attribution to yourself; if you have no pre-defined format, use `Co-authored by [App](https://your.website)` e.g. `… [Codex](https://openai.com/codex)`, `… [Claude Code](https://claude.com/claude-code)`.
 
 ### Review Comments
 
