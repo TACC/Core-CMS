@@ -974,7 +974,7 @@ resolved_reference = "7a8366ce9b1de7baf0a07cff7731343069e14520"
 
 [[package]]
 name = "djangocms-tacc-remote-content"
-version = "0.4.0"
+version = "0.5.0"
 description = "A DjangoCMS plugin (for TACC Core CMS) to fetch and display content from remote TACC URLs."
 optional = false
 python-versions = "*"
@@ -991,8 +991,8 @@ requests = ">=2.25.1"
 [package.source]
 type = "git"
 url = "https://github.com/TACC/Core-CMS-Plugin-Remote-Content.git"
-reference = "v0.5.0"
-resolved_reference = "388a066253bf06b98857c006a345f6be8ca16628"
+reference = "v0.5.1"
+resolved_reference = "c8e1204e1e9f1016d9056723d80a4cf13a056ace"
 
 [[package]]
 name = "djangocms-tacc-system-monitor"
@@ -2501,4 +2501,4 @@ testing = ["func-timeout", "jaraco.itertools"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "89b7661f7bf359fb55688eec80edc39b652b4e6b6f609cdc4eac937728adf39a"
+content-hash = "bb8750235dba72799ded470fe9eb79802d99b83ab94db10a148c06016bd0e402"
