@@ -95,5 +95,5 @@ djangocms-bootstrap4 = { git = "https://github.com/django-cms/djangocms-bootstra
 djangocms-forms-maintained = { git = "https://github.com/TACC/djangocms-forms", rev = "af06256fd1c70b6c1d71925a2aca4e0080d2a2cf" }
 djangocms-tacc-image-gallery = { git = "https://github.com/TACC/Core-CMS-Plugin-Image-Gallery.git", tag = "v0.1.5" }
 djangocms-tacc-export-page = { git = "https://github.com/TACC/Core-CMS-Plugin-Export-Page.git", tag = "v0.2.0" }
-djangocms-tacc-remote-content = { git = "https://github.com/TACC/Core-CMS-Plugin-Remote-Content.git", tag = "v0.5.0" }
+djangocms-tacc-remote-content = { git = "https://github.com/TACC/Core-CMS-Plugin-Remote-Content.git", tag = "v0.5.1" }
 djangocms-tacc-system-monitor = { git = "https://github.com/TACC/Core-CMS-Plugin-System-Monitor.git", tag = "v0.4.0" }
