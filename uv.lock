@@ -684,7 +684,7 @@ dependencies = [
 [[package]]
 name = "djangocms-tacc-remote-content"
 version = "0.5.0"
-source = { git = "https://github.com/TACC/Core-CMS-Plugin-Remote-Content.git?tag=v0.5.0#388a066253bf06b98857c006a345f6be8ca16628" }
+source = { git = "https://github.com/TACC/Core-CMS-Plugin-Remote-Content.git?tag=v0.5.1#c8e1204e1e9f1016d9056723d80a4cf13a056ace" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "django" },
@@ -1461,7 +1461,7 @@ requires-dist = [
     { name = "djangocms-style", specifier = "==3.0.0" },
     { name = "djangocms-tacc-export-page", git = "https://github.com/TACC/Core-CMS-Plugin-Export-Page.git?tag=v0.2.0" },
     { name = "djangocms-tacc-image-gallery", git = "https://github.com/TACC/Core-CMS-Plugin-Image-Gallery.git?tag=v0.1.5" },
-    { name = "djangocms-tacc-remote-content", git = "https://github.com/TACC/Core-CMS-Plugin-Remote-Content.git?tag=v0.5.0" },
+    { name = "djangocms-tacc-remote-content", git = "https://github.com/TACC/Core-CMS-Plugin-Remote-Content.git?tag=v0.5.1" },
     { name = "djangocms-tacc-system-monitor", git = "https://github.com/TACC/Core-CMS-Plugin-System-Monitor.git?tag=v0.4.0" },
     { name = "djangocms-text-ckeditor", specifier = ">=5.1,<6.0" },
     { name = "djangocms-transfer", specifier = "==1.0.1" },
