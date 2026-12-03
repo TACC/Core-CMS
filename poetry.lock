@@ -160,14 +160,14 @@ lxml = ["lxml"]
 
 [[package]]
 name = "certifi"
-version = "2020.6.20"
+version = "2026.10.23"
 description = "Python package for providing Mozilla's CA Bundle."
 optional = false
-python-versions = "*"
+python-versions = ">=3.7"
 groups = ["main"]
 files = [
-    {file = "certifi-2020.6.20-py2.py3-none-any.whl", hash = "sha256:8fc0819f1f30ba15bdb34cceffb9ef04d99f420f68eb75d901e9560b8749fc41"},
-    {file = "certifi-2020.6.20.tar.gz", hash = "sha256:5930595817496dd21bb8dc35dad090f1c2cd0adfaf21204bf6732ca5d8ee34d3"},
+    {file = "certifi-2026.10.23-py3-none-any.whl", hash = "sha256:e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1"},
+    {file = "certifi-2026.10.23.tar.gz", hash = "sha256:a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd"},
 ]
 
 [[package]]
@@ -997,7 +997,7 @@ resolved_reference = "7a8366ce9b1de7baf0a07cff7731343069e14520"
 
 [[package]]
 name = "djangocms-tacc-remote-content"
-version = "0.4.0"
+version = "0.5.0"
 description = "A DjangoCMS plugin (for TACC Core CMS) to fetch and display content from remote TACC URLs."
 optional = false
 python-versions = "*"
@@ -1014,8 +1014,8 @@ requests = ">=2.25.1"
 [package.source]
 type = "git"
 url = "https://github.com/TACC/Core-CMS-Plugin-Remote-Content.git"
-reference = "v0.5.0"
-resolved_reference = "388a066253bf06b98857c006a345f6be8ca16628"
+reference = "v0.5.1"
+resolved_reference = "c8e1204e1e9f1016d9056723d80a4cf13a056ace"
 
 [[package]]
 name = "djangocms-tacc-system-monitor"
@@ -2540,4 +2540,4 @@ testing = ["func-timeout", "jaraco.itertools"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "b24d0f776253f7d6c1fca48b1bbdb189ce23dd4466a4287b82d90bcfeafb08a0"
+content-hash = "5d73de32824b160ff1ea60eb20bd7156b4ce7211ca76cd814919c9a4704bd79b"

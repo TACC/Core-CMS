@@ -13,7 +13,7 @@ aldryn-search = "1.1.0"
 asgiref = "^3.6.0"
 astroid = "2.4.2"
 autopep8 = "1.5.4"
-certifi = "2020.6.20"
+certifi = "2026.10.23"
 chardet = "3.0.4"
 colorclass = "2.2.0"
 Django = "^4.2"
@@ -60,7 +60,7 @@ djangocms-snippet = "3.0.0"
 djangocms-style = "3.0.0"
 djangocms-tacc-image-gallery = {git = "https://github.com/TACC/Core-CMS-Plugin-Image-Gallery.git", rev = "v0.1.5"}
 djangocms-tacc-export-page = {git = "https://github.com/TACC/Core-CMS-Plugin-Export-Page.git", rev = "v0.2.0"}
-djangocms-tacc-remote-content = {git = "https://github.com/TACC/Core-CMS-Plugin-Remote-Content.git", rev = "v0.5.0"}
+djangocms-tacc-remote-content = {git = "https://github.com/TACC/Core-CMS-Plugin-Remote-Content.git", rev = "v0.5.1"}
 djangocms-tacc-system-monitor = {git = "https://github.com/TACC/Core-CMS-Plugin-System-Monitor.git", rev = "v0.4.0"}
 djangocms-text-ckeditor = "^5.1"
 djangocms-transfer = "1.0.1"
