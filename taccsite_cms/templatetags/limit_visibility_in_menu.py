@@ -15,6 +15,8 @@ register = template.Library()
 # 1. Clone this file into the app's matching directory.
 # 2. The CMS should add Page IDs and User Groups as needed.
 # 3. The example functions and example logic may be built upon or replaced.
+# 4. Check that the right-most menu item dropdown is still right-aligned.
+#    - See https://github.com/TACC/Core-CMS/pull/1307.
 
 # FAQ: Example Functions
 #
@@ -65,5 +67,4 @@ def limit_visibility_in_menu(context, menu_item):
     # else:
     #     return False
 
-    # Client overrides that hide a trailing item must update cms_menu.html's forloop.last alignment condition.
     return True
