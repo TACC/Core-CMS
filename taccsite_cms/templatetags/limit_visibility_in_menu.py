@@ -65,4 +65,5 @@ def limit_visibility_in_menu(context, menu_item):
     # else:
     #     return False
 
+    # Client overrides that hide a trailing item must update cms_menu.html's forloop.last alignment condition.
     return True
