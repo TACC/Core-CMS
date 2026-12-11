@@ -29,7 +29,7 @@ CMS_TEMPLATES = (
     ('fullwidth.html', 'Full Width'),
     ('content.html', 'Content Only'),
 
-    # WARNING: Unintuitive, so only enable as needed
+    # WARNING: Only enable as needed
     # ('plain.html', 'Plain'),          # TACC/Core-CMS#868
 )
 
@@ -87,6 +87,17 @@ PORTAL_FAVICON = {
     "is_remote": True,
     "img_file_src": "https://cdn.jsdelivr.net/gh/TACC/Core-CMS@v4.33.0/taccsite_cms/static/site_cms/img/favicons/favicon.ico",
 }
+# The PORTAL_FAVICON_HTML takes precedence over PORTAL_FAVICON,
+# This HTML is like output from https://realfavicongenerator.net/ circa 2025-09
+# favicon_path = "https://cdn.jsdelivr.net/gh/TACC/Core-CMS-Custom@________/________/favicon/"
+# PORTAL_FAVICON_HTML = f'''
+#     <link rel="icon" type="image/png" href="{favicon_path}favicon-96x96.png" sizes="96x96" />
+#     <link rel="icon" type="image/svg+xml" href="{favicon_path}favicon.svg" />
+#     <link rel="shortcut icon" href="{favicon_path}favicon.ico" />
+#     <link rel="apple-touch-icon" sizes="180x180" href="{favicon_path}apple-touch-icon.png" />
+#     <meta name="apple-mobile-web-app-title" content="________" />
+#     <link rel="manifest" href="{favicon_path}site.webmanifest" />
+# '''
 
 ########################
 # TACC: SOCIAL MEDIA
@@ -94,6 +105,9 @@ PORTAL_FAVICON = {
 
 # To disable "share this:" links (e.g. on News)
 # PORTAL_SOCIAL_SHARE_PLATFORMS = []
+
+# To disable social media profile links (e.g. in Footer)
+# PORTAL_SOCIAL_MEDIA_PLATFORMS = []
 
 ########################
 # SEARCH
@@ -117,6 +131,9 @@ EXTRA_INSTALLED_APPS = [
     'taggit_autosuggest',
     'sortedm2m',
     'djangocms_blog',
+    # WARNING: Only enable as needed
+    # TACC: REMOTE_CONTENT
+    # 'djangocms_tacc_remote_content',  # TACC/Core-CMS#868
 ]
 
 BLOG_AUTO_SETUP = True # Set to False after setup (minimize overhead)
@@ -134,3 +151,9 @@ PORTAL_BLOG_SHOW_CATEGORIES = False
 PORTAL_BLOG_SHOW_TAGS = False
 PORTAL_BLOG_SHOW_AUTO_MAIN_IMAGE = False
 PORTAL_BLOG_SHOW_BACK_LINK = False
+# PORTAL_BLOG_LIST_LAYOUT = 'grid'
+# PORTAL_BLOG_LIST_LAYOUT = {
+#     'News': 'list',
+#     'Project Highlights': 'grid',
+#     'default': 'list',
+# }

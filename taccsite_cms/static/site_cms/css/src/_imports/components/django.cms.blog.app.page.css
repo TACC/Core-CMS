@@ -21,6 +21,8 @@ Styleguide Components.DjangoCMS.Blog.App.Page
 
 :--news-article-page {
   @mixin news-article-page;
+
+  margin-bottom: 45px;
 }
 
 
@@ -48,6 +50,8 @@ Styleguide Components.DjangoCMS.Blog.App.Page
   .app-blog.no-categories:not(.no-tags) & {
     @mixin news-article-page__header--hide-cats-show-tags;
   }
+
+  margin-bottom: 45px;
 }
 :--news-article-page header h1 {
   @mixin news-article-page__title;
@@ -62,7 +66,6 @@ Styleguide Components.DjangoCMS.Blog.App.Page
 /* Body */
 
 :--news-article-page .blog-lead,
-:--news-article-page .blog-visual,
 :--news-article-page .blog-content {
   @mixin news-article-page__body;
 }
@@ -140,6 +143,15 @@ Styleguide Components.DjangoCMS.Blog.App.Page
   margin-top: 0.5em;
 }
 
+/* Consistent space under Picture output in article body (margin on outermost wrapper only) */
+:--news-article-page .blog-content :is(
+  a:has(> img, > figure),
+  figure:not(a > figure),
+  img:not(figure img, a img)
+) {
+  margin-bottom: 2rem; /* mimic `<p>` (from Core-Styles) */
+}
+
 /* Remove Drop Cap when tag is added */
 /* https://github.com/TACC/Core-Styles/blob/v2.50.2/src/lib/_imports/trumps/s-drop-cap.css#L3-L6 */
 .has-blog-tag-no-drop-cap .s-drop-cap::first-letter,
@@ -157,18 +169,30 @@ Styleguide Components.DjangoCMS.Blog.App.Page
 
 /* TODO: When extending Core-Styles c-news, .blockquote... is only for CMS */
 /* FAQ: .blockquote... is only for CMS, cuz `.align-…` is from Core-Styles */
-:--news-article-page .blog-content .align-left,
+:--news-article-page .blog-content :is(figure, a):has(> .align-left),
+:--news-article-page .blog-content img.align-left:not(:is(figure, a) > *),
 :--news-article-page .blog-content .blockquote.text-left {
   @mixin news-article-page__media--offset-left;
 }
-:--news-article-page .blog-content .align-right,
+:--news-article-page .blog-content :is(figure, a):has(> .align-right),
+:--news-article-page .blog-content img.align-right:not(:is(figure, a) > *),
 :--news-article-page .blog-content .blockquote.text-right {
   @mixin news-article-page__media--offset-right;
 }
-:--news-article-page .blog-content .align-center {
+:--news-article-page .blog-content :is(figure, a):has(> .align-center),
+:--news-article-page .blog-content img.align-center:not(:is(figure, a) > *) {
   max-width: 100%;
 }
 :--news-article-page .blog-content .blockquote.text-center {
+  margin-inline: auto;
+}
+
+/* To overwrite @tacc/core-styles/…/components/align.css float/margin still on wrapped `img` */
+/* FAQ: Without this, the wrapped `img` double-floats inside its already-floated wrapper, */
+/* which keeps the wrapper from shrinking to the image's width (e.g. breaks caption width) */
+:--news-article-page .blog-content :is(figure, a) > .align-right,
+:--news-article-page .blog-content :is(figure, a) > .align-left {
+  float: unset;
   margin-inline: auto;
 }
 
@@ -185,9 +209,12 @@ Styleguide Components.DjangoCMS.Blog.App.Page
 /* To remove margin on narrow screens */
 /* To overwrite @tacc/core-styles/…/components/align.css */
 @media (--medium-and-below) {
-  :--news-article-page .blog-content .align-center,
-  :--news-article-page .blog-content .align-right,
-  :--news-article-page .blog-content .align-left {
+  :--news-article-page .blog-content :is(figure, a):has(> .align-center),
+  :--news-article-page .blog-content img.align-center:not(:is(figure, a) > *),
+  :--news-article-page .blog-content :is(figure, a):has(> .align-right),
+  :--news-article-page .blog-content img.align-right:not(:is(figure, a) > *),
+  :--news-article-page .blog-content :is(figure, a):has(> .align-left),
+  :--news-article-page .blog-content img.align-left:not(:is(figure, a) > *) {
     max-width: 100%;
 
     /* So figure or linked image will center if not aligned */
@@ -199,23 +226,30 @@ Styleguide Components.DjangoCMS.Blog.App.Page
       width: fit-content;
     }
   }
-  :--news-article-page .blog-content .align-right,
-  :--news-article-page .blog-content .align-left {
+  :--news-article-page .blog-content :is(figure, a):has(> .align-right),
+  :--news-article-page .blog-content img.align-right:not(:is(figure, a) > *),
+  :--news-article-page .blog-content :is(figure, a):has(> .align-left),
+  :--news-article-page .blog-content img.align-left:not(:is(figure, a) > *) {
     float: unset;
   }
-  :--news-article-page .blog-content .align-right {
+  :--news-article-page .blog-content :is(figure, a):has(> .align-right),
+  :--news-article-page .blog-content img.align-right:not(:is(figure, a) > *) {
     margin-left: unset;
   }
-  :--news-article-page .blog-content .align-left {
+  :--news-article-page .blog-content :is(figure, a):has(> .align-left),
+  :--news-article-page .blog-content img.align-left:not(:is(figure, a) > *) {
     margin-right: unset;
   }
 }
 
 /* To reduce image width on medium screens */
 @media (--medium-and-above) and (--medium-and-below) {
-  :--news-article-page .blog-content .align-center,
-  :--news-article-page .blog-content .align-right,
-  :--news-article-page .blog-content .align-left {
+  :--news-article-page .blog-content :is(figure, a):has(> .align-center),
+  :--news-article-page .blog-content img.align-center:not(:is(figure, a) > *),
+  :--news-article-page .blog-content :is(figure, a):has(> .align-right),
+  :--news-article-page .blog-content img.align-right:not(:is(figure, a) > *),
+  :--news-article-page .blog-content :is(figure, a):has(> .align-left),
+  :--news-article-page .blog-content img.align-left:not(:is(figure, a) > *) {
     max-width: 50%;
   }
 }
