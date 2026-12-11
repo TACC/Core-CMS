@@ -21,6 +21,6 @@
   },
   "homepage": "https://github.com/TACC/Core-CMS",
   "devDependencies": {
-    "@tacc/core-styles": "^2.59.2"
+    "@tacc/core-styles": "https://codeload.github.com/TACC/Core-Styles/tar.gz/72d20a093be1f4b5aa234216396351688d7bd1ef"
   }
 }
