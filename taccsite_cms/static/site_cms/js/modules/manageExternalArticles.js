@@ -13,13 +13,18 @@ function resolveHttpRedirectUrl(href) {
     const isProtocolRelative = trimmedHref.startsWith('//');
     const isHttp = resolved.protocol === 'http:' || resolved.protocol === 'https:';
     const isSameOrigin = resolved.origin === window.location.origin;
+    const isSameHostname = resolved.hostname === window.location.hostname;
     const sameOriginPath = resolved.pathname + resolved.search + resolved.hash;
     if (!isHttp) {
       return null;
+    } else if (isProtocolRelative) {
+      if (isSameHostname) {
+        return sameOriginPath;
+      } else {
+        return trimmedHref;
+      }
     } else if (isSameOrigin) {
       return sameOriginPath;
-    } else if (isProtocolRelative) {
-      return trimmedHref;
     } else {
       return resolved.href;
     }
@@ -80,35 +85,33 @@ export function getArticleExternalURL(article) {
 }
 
 /**
- * Modify article links to point to external URLs based on tag name
+ * Update article link targets and redirect tagged articles
  * @param {string} [extTagName='external'] - A tag that has been set on articles served externally
  */
 export function changeHowExternalArticleOpens(extTagName = 'external') {
   const articles = document.querySelectorAll(
-    `.has-blog-tag-${extTagName}`
+    `.post-item, .has-blog-tag-${extTagName}`
   );
 
-  console.debug(`Found ${articles.length} article(s) with tag "${extTagName}"`, articles );
+  console.debug(`Found ${articles.length} article(s) to update`, articles );
 
   [ ...articles ].forEach( article => {
-    const externalLinkUrl = getArticleExternalURL( article );
+    const externalLinkUrl = article.matches(`.has-blog-tag-${extTagName}`)
+      ? getArticleExternalURL( article ) : null;
 
-    if ( externalLinkUrl ) {
-      const links = article.querySelectorAll(':is(h3, footer) a');
+    const links = article.querySelectorAll(':is(h3, footer) a');
 
-      const isSameOrigin = new URL(externalLinkUrl, window.location.href).origin === window.location.origin;
-
-      [ ...links ].forEach( link => {
+    [ ...links ].forEach( link => {
+      if ( externalLinkUrl ) {
         console.debug(`Changed article link to "${externalLinkUrl}"`, link );
-
         link.href = externalLinkUrl;
-        if (isSameOrigin) {
-          link.removeAttribute('target');
-        } else {
-          link.setAttribute('target', '_blank');
-        }
-      });
-    }
+        link.setAttribute('target', '_blank');
+      }
+
+      if (link.origin === window.location.origin) {
+        link.removeAttribute('target');
+      }
+    });
   });
 }
 
