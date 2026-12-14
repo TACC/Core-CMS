@@ -27,7 +27,7 @@ SECTION_TYPE_CHOICES = _choices_for_group(
     GRID_CONTAINER_CHOICES,
     SECTION_ONLY_GROUP_LABEL,
 )
-SECTION_TYPE_DEFAULT = 'o-section o-section--style-muted'
+SECTION_TYPE_DEFAULT = 'o-section'
 
 SECTION_TAG_TYPE_DEFAULT = 'section'
 

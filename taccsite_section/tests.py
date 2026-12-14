@@ -66,3 +66,19 @@ class TaccsiteSectionPluginTests(TestCase):
         )
         self.assertIn('<section', html)
         self.assertIn('o-section o-section--style-light', html)
+
+    def test_plain_section_is_default_and_renders_bare_class(self):
+        from taccsite_section.constants import (
+            SECTION_TYPE_CHOICES,
+            SECTION_TYPE_DEFAULT,
+        )
+        self.assertEqual(SECTION_TYPE_DEFAULT, 'o-section')
+        self.assertEqual(SECTION_TYPE_CHOICES[0][0], SECTION_TYPE_DEFAULT)
+
+        plugin = self._add_section(class_name=SECTION_TYPE_DEFAULT)
+        html = ContentRenderer(request=self.factory).render_plugin(
+            plugin,
+            self.context,
+        )
+        self.assertIn('class="o-section"', html)
+        self.assertNotIn('o-section--style-', html)
