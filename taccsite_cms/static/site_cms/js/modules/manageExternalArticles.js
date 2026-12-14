@@ -85,33 +85,36 @@ export function getArticleExternalURL(article) {
 }
 
 /**
- * Update article link targets and redirect tagged articles
+ * Modify article links to point to external URLs based on tag name
  * @param {string} [extTagName='external'] - A tag that has been set on articles served externally
  */
 export function changeHowExternalArticleOpens(extTagName = 'external') {
   const articles = document.querySelectorAll(
-    `.post-item, .has-blog-tag-${extTagName}`
+    `.has-blog-tag-${extTagName}`
   );
 
-  console.debug(`Found ${articles.length} article(s) to update`, articles );
+  console.debug(`Found ${articles.length} article(s) with tag "${extTagName}"`, articles );
 
   [ ...articles ].forEach( article => {
-    const externalLinkUrl = article.matches(`.has-blog-tag-${extTagName}`)
-      ? getArticleExternalURL( article ) : null;
+    const externalLinkUrl = getArticleExternalURL( article );
 
-    const links = article.querySelectorAll(':is(h3, footer) a');
+    if ( externalLinkUrl ) {
+      const links = article.querySelectorAll(':is(h3, footer) a');
 
-    [ ...links ].forEach( link => {
-      if ( externalLinkUrl ) {
+      // all links to the post should open external URL in new window
+      [ ...links ].forEach( link => {
         console.debug(`Changed article link to "${externalLinkUrl}"`, link );
+
         link.href = externalLinkUrl;
         link.setAttribute('target', '_blank');
-      }
+      });
+    }
+  });
 
-      if (link.origin === window.location.origin) {
-        link.removeAttribute('target');
-      }
-    });
+  document.querySelectorAll('.post-item :is(h3, footer) a').forEach(link => {
+    if (link.origin === window.location.origin) {
+      link.removeAttribute('target');
+    }
   });
 }
 
