@@ -138,7 +138,7 @@ See `README.md` for full setup instructions.
   - In "Testing" section:
     - One action per numbered step.
     - Prefer a step that compares directly against a running reference (e.g. production).
-  - In "Notes" section, append an attribution to yourself; if you have no pre-defined format, use `Co-authored by [App](https://your.website)` e.g. `… [Codex](https://openai.com/codex)`, `… [Claude Code](https://claude.com/claude-code)`.
+  - In "Notes" section, add tool attribution only once. If the PR description already includes attribution from the authoring environment (e.g. `Made with [Grok Build](https://cursor.com)` appended by Cursor), do **not** add a second line. Otherwise append `Co-authored-by [App](https://your.website)` (e.g. `… [Codex](https://openai.com/codex)`, `… [Claude Code](https://claude.com/claude-code)`).
 
 ### Review Comments
 
