@@ -165,7 +165,8 @@
   /* To give 'lead' remaining vert. space (removes gap between head and lead) */
   grid-template-rows: min-content 1fr;
 
-  column-gap: 50px; /* for horz. space between image and content */
+  /* To add horz. space between image and content */
+  column-gap: var(--global-space--bootstrap-gap);
 }
 @define-mixin news-feed__article--no-media {
   grid-template-areas:
@@ -177,9 +178,9 @@
 @define-mixin news-feed__article--has-border {
   /* To add <hr> (and space) between articles */
   & + & {
-    margin-top: 20px;
+    margin-top: var(--global-space--bootstrap-gap);
     border-top: var(--global-border-width--normal) solid var(--global-color-primary--dark);
-    padding-top: 20px;
+    padding-top: var(--global-space--bootstrap-gap);
   }
 }
 
