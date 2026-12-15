@@ -22,7 +22,7 @@
   },
   "homepage": "https://github.com/TACC/Core-CMS",
   "devDependencies": {
-    "@tacc/core-styles": "git+https://github.com/TACC/Core-Styles.git#2cfaf82184705524e9bf28258544d7edf095f8d2",
+    "@tacc/core-styles": "git+https://github.com/TACC/Core-Styles.git#ai/xras-projects-browser-style-ba2a2a",
     "postcss-cli": "^12.0.0"
   },
   "devEngines": {
