@@ -134,6 +134,10 @@ DJANGOCMS_BOOTSTRAP4_GRID_CONTAINERS = [
     )),
     (_('Section only'), (
         (
+            'o-section',
+            _('Plain section')
+        ),
+        (
             'o-section o-section--style-light',
             _('Light section')
         ),
