@@ -2,7 +2,7 @@ name: Build
 on:
   workflow_dispatch:
   push:
-    branches: [main, release/v4.42.X]
+    branches: [main, release/v4.42.X, release/v4.43.X]
 
 jobs:
   build_commit:
