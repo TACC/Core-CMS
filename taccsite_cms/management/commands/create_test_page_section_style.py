@@ -30,7 +30,7 @@ DEFAULT_TEMPLATE = 'standard.html'
 class Command(BaseCommand):
     help = (
         'Create a published page with TACC Site Section plugins '
-        '(light, muted, accent, and dark section types) for visual QA.'
+        '(plain, light, muted, accent, and dark section types) for visual QA.'
     )
 
     def add_arguments(self, parser):
@@ -144,13 +144,20 @@ class Command(BaseCommand):
             language,
             body=(
                 '<h1>TACC "Section" Plugin</h1>'
-                '<p class="h2">Four Section plugins below—one per '
-                '<strong>Section type</strong> (Light, Muted, Accent, Dark). '
+                '<p class="h2">Five Section plugins below—one per '
+                '<strong>Section type</strong> (Plain, Light, Muted, Accent, Dark). '
                 'Each uses the default <code>&lt;section&gt;</code> tag.</p>'
             ),
         )
 
         section_examples = (
+            (
+                'Plain section',
+                'o-section',
+                'Plain section',
+                'Default section type in the editor. No background; margin '
+                'instead of padding. Classes: <code>o-section</code>.',
+            ),
             (
                 'Light section',
                 'o-section o-section--style-light',
@@ -162,7 +169,7 @@ class Command(BaseCommand):
                 'Muted section',
                 'o-section o-section--style-muted',
                 'Muted section',
-                'Default section type in the editor. Classes: '
+                'Muted background. Classes: '
                 '<code>o-section o-section--style-muted</code>.',
             ),
             (
