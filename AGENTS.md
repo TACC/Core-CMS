@@ -22,7 +22,7 @@ This is a **Docker-based Django CMS** project. All application code runs inside 
 | Service | Container | Port |
 | --- | --- | --- |
 | Django CMS (app) | `core_cms` | `localhost:8000` |
-| PostgreSQL 14.9 | `core_cms_postgres` | `5432` (internal) |
+| PostgreSQL 16 | `core_cms_postgres` | `5432` (internal) |
 | Elasticsearch 7.17 | `core_cms_elasticsearch` | `localhost:9201` |
 
 ### Make
