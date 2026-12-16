@@ -171,11 +171,11 @@ importers:
         version: 1.2.8
     devDependencies:
       '@tacc/core-styles':
-        specifier: git+https://github.com/TACC/Core-Styles.git#b326917a2b95d390ea61b9a4e3787b83943691b5
-        version: https://codeload.github.com/TACC/Core-Styles/tar.gz/b326917a2b95d390ea61b9a4e3787b83943691b5(@csstools/postcss-design-tokens@4.0.5(postcss@8.5.29))(commander@9.5.0)(cssnano@5.1.15(postcss@8.5.29))(js-yaml@4.3.2)(merge-lite@1.0.2)(node-cmd@5.0.0)(postcss-banner@4.0.1)(postcss-cli@12.0.0(postcss@8.5.29)(yaml@2.9.1))(postcss-import@15.1.0(postcss@8.5.29))(postcss-mixins@10.0.1(postcss@8.5.29))(postcss-preset-env@10.6.1(postcss@8.5.29))(postcss-replace@2.0.1(postcss@8.5.29))(postcss@8.5.29)
+        specifier: 2.60.0
+        version: 2.60.0(@csstools/postcss-design-tokens@4.0.5(postcss@8.5.29))(commander@9.5.0)(cssnano@5.1.15(postcss@8.5.29))(js-yaml@4.3.2)(merge-lite@1.0.2)(node-cmd@5.0.0)(postcss-banner@4.0.1)(postcss-cli@12.0.0(postcss@8.5.29)(yaml@2.9.1))(postcss-import@15.1.0(postcss@8.5.29))(postcss-mixins@10.0.1(postcss@8.5.29))(postcss-preset-env@10.6.1(postcss@8.5.29))(postcss-replace@2.0.1(postcss@8.5.29))(postcss@8.5.29)
       node:
         specifier: runtime:>=24.21.0 <26
-        version: runtime:24.21.0
+        version: 24.21.0
       postcss-cli:
         specifier: ^12.0.0
         version: 12.0.0(postcss@8.5.29)(yaml@2.9.1)
@@ -500,9 +500,8 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@tacc/core-styles@https://codeload.github.com/TACC/Core-Styles/tar.gz/b326917a2b95d390ea61b9a4e3787b83943691b5':
-    resolution: {gitHosted: true, integrity: sha512-XjB2rj3G63e4Zr+V10phCEUjst3fy2U0kFZ5sB94WbkAT0QQjLZvh7cb2iPUXwpC/AUr3zjNpUfTIRI6Y+flLg==, tarball: https://codeload.github.com/TACC/Core-Styles/tar.gz/b326917a2b95d390ea61b9a4e3787b83943691b5}
-    version: 2.59.4
+  '@tacc/core-styles@2.60.0':
+    resolution: {integrity: sha512-3kE0/Qcxaeruhdo7crmkJJ+QLZVdDvYixRZd0lXUSoVHwCs1ax8aw15RbEB55MLPvo1bAaFdCqORggk8uTguHg==}
     engines: {node: '>=22.x', npm: '>=7.x'}
     hasBin: true
     peerDependencies:
@@ -785,6 +784,9 @@ packages:
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
+  node-bin-setup@1.1.4:
+    resolution: {integrity: sha512-vWNHOne0ZUavArqPP5LJta50+S8R261Fr5SvGul37HbEDcowvLjwdvd0ZeSr0r2lTSrPxl6okq9QUw8BFGiAxA==}
+
   node-cmd@5.0.0:
     resolution: {integrity: sha512-4sQTJmsS5uZKAPz/Df9fnIbmvOySfGdW+UreH4X5NcAOOpKjaE+K5wf4ehNBbZVPo0vQ36RkRnhhsXXJAT+Syw==}
     engines: {node: '>=6.4.0'}
@@ -793,136 +795,9 @@ packages:
     resolution: {integrity: sha512-kQK9LGGFiHtrWiNhZtA7Qbw17AQz+dmsEKODRIVTXA9+e5MS/2gZEBhYJt13GrAz5/IOZKddH/0Z3TP/Zgo+yw==}
     engines: {node: '>=18'}
 
-  node@runtime:24.21.0:
-    resolution:
-      type: variations
-      variants:
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-rseyRkr7mfB4wZywbSAdVDvTsxHLoHEoK84bF8l+WLs=
-            type: binary
-            url: https://nodejs.org/download/release/v24.21.0/node-v24.21.0-aix-ppc64.tar.gz
-          targets:
-            - cpu: ppc64
-              os: aix
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-vtfupTJeEQjzLOUijd1qXw8IpJnuQqp0Qq6lg3AvYFc=
-            type: binary
-            url: https://nodejs.org/download/release/v24.21.0/node-v24.21.0-darwin-arm64.tar.gz
-          targets:
-            - cpu: arm64
-              os: darwin
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-FGLLOzBGuBXPjqQ209pFDsGp8R2sflpGsK2lMF1+gJc=
-            type: binary
-            url: https://nodejs.org/download/release/v24.21.0/node-v24.21.0-darwin-x64.tar.gz
-          targets:
-            - cpu: x64
-              os: darwin
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-ckKCw7Q67JmKqVJzgEZbRdIp4CG1gDX19PYwleq/5dU=
-            type: binary
-            url: https://nodejs.org/download/release/v24.21.0/node-v24.21.0-linux-arm64.tar.gz
-          targets:
-            - cpu: arm64
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-UcXVMGbukpILYXg7A7Buy5nzZhFg97Fcp36EdBFaZ7w=
-            type: binary
-            url: https://nodejs.org/download/release/v24.21.0/node-v24.21.0-linux-ppc64le.tar.gz
-          targets:
-            - cpu: ppc64le
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-Xy+jdCLgx13jXBaG/lHXgyTywqj+LMI5pB2cAAop2Tg=
-            type: binary
-            url: https://nodejs.org/download/release/v24.21.0/node-v24.21.0-linux-s390x.tar.gz
-          targets:
-            - cpu: s390x
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-PWNAX8ZaDS0pdsHwvC/Se7C9ByEkaecFqsPwOuWrTJw=
-            type: binary
-            url: https://nodejs.org/download/release/v24.21.0/node-v24.21.0-linux-x64-musl.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-              libc: musl
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-bh24fvWLiBnl1UAu/xU2SRsY7djre+5e94l4duiNxf8=
-            type: binary
-            url: https://nodejs.org/download/release/v24.21.0/node-v24.21.0-linux-x64.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-        - resolution:
-            archive: zip
-            bin:
-              node: node.exe
-            integrity: sha256-h3mxveHTn41CDjtXqmV7OYka9DTT3kSpGQRM7AZ4WSE=
-            prefix: node-v24.21.0-win-arm64
-            type: binary
-            url: https://nodejs.org/download/release/v24.21.0/node-v24.21.0-win-arm64.zip
-          targets:
-            - cpu: arm64
-              os: win32
-        - resolution:
-            archive: zip
-            bin:
-              node: node.exe
-            integrity: sha256-FY92hbRN5R9sDfHRU1JsvNPhvHOajfxgdyHO913p5UE=
-            prefix: node-v24.21.0-win-x64
-            type: binary
-            url: https://nodejs.org/download/release/v24.21.0/node-v24.21.0-win-x64.zip
-          targets:
-            - cpu: x64
-              os: win32
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-MEiwgR4VjKDYZytZyDmGF2PhREkpgNjSmzad/uRXR+Q=
-            type: binary
-            url: https://unofficial-builds.nodejs.org/download/release/v24.21.0/node-v24.21.0-linux-arm64-musl.tar.gz
-          targets:
-            - cpu: arm64
-              os: linux
-              libc: musl
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-AacT402pjntNKjGR7nyj+T3QOE0aLvI8N5shYe5uEzo=
-            type: binary
-            url: https://unofficial-builds.nodejs.org/download/release/v24.21.0/node-v24.21.0-linux-x64-musl.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-              libc: musl
-    version: 24.21.0
+  node@24.21.0:
+    resolution: {integrity: sha512-GquwdXTr1CyRzrHsP+GVYnKj/yxIX7kUpyGMKu30fKJa9Hqtp9GP/Zu4BXY3gLIQVc/H5eWdMQmBgMBx5veCbw==}
+    engines: {npm: '>=5.0.0'}
     hasBin: true
 
   normalize-url@6.1.0:
@@ -1797,7 +1672,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@tacc/core-styles@https://codeload.github.com/TACC/Core-Styles/tar.gz/b326917a2b95d390ea61b9a4e3787b83943691b5(@csstools/postcss-design-tokens@4.0.5(postcss@8.5.29))(commander@9.5.0)(cssnano@5.1.15(postcss@8.5.29))(js-yaml@4.3.2)(merge-lite@1.0.2)(node-cmd@5.0.0)(postcss-banner@4.0.1)(postcss-cli@12.0.0(postcss@8.5.29)(yaml@2.9.1))(postcss-import@15.1.0(postcss@8.5.29))(postcss-mixins@10.0.1(postcss@8.5.29))(postcss-preset-env@10.6.1(postcss@8.5.29))(postcss-replace@2.0.1(postcss@8.5.29))(postcss@8.5.29)':
+  '@tacc/core-styles@2.60.0(@csstools/postcss-design-tokens@4.0.5(postcss@8.5.29))(commander@9.5.0)(cssnano@5.1.15(postcss@8.5.29))(js-yaml@4.3.2)(merge-lite@1.0.2)(node-cmd@5.0.0)(postcss-banner@4.0.1)(postcss-cli@12.0.0(postcss@8.5.29)(yaml@2.9.1))(postcss-import@15.1.0(postcss@8.5.29))(postcss-mixins@10.0.1(postcss@8.5.29))(postcss-preset-env@10.6.1(postcss@8.5.29))(postcss-replace@2.0.1(postcss@8.5.29))(postcss@8.5.29)':
     dependencies:
       '@csstools/postcss-design-tokens': 4.0.5(postcss@8.5.29)
       commander: 9.5.0
@@ -2065,11 +1940,15 @@ snapshots:
 
   nanoid@3.3.20: {}
 
+  node-bin-setup@1.1.4: {}
+
   node-cmd@5.0.0: {}
 
   node-releases@2.0.57: {}
 
-  node@runtime:24.21.0: {}
+  node@24.21.0:
+    dependencies:
+      node-bin-setup: 1.1.4
 
   normalize-url@6.1.0: {}
 
